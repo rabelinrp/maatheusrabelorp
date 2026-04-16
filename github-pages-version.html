@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matheus Rabelo | Streamer & Criador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9146ff',
+                        background: '#0b0714',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0714;
+            color: white;
+            background-image: 
+                radial-gradient(circle at 80% 20%, #2a1b4d 0%, transparent 40%),
+                radial-gradient(circle at 10% 80%, #1a1033 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(145, 70, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(145, 70, 255, 0.2);
+            border-radius: 10px;
+        }
+        .neon-purple {
+            text-shadow: 0 0 20px rgba(145, 70, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex h-screen w-[320px] bg-black/30 border-r border-primary/20 p-10 flex-col items-center backdrop-blur-xl fixed left-0 top-0 z-40">
+        <img src="https://media.discordapp.net/attachments/1195254428043849848/1494223882574368858/Preto_e_Roxo_Ilustracao_E-Sports_Gaming_Logotipo_1.png?ex=69e1d3ee&is=69e0826e&hm=a412c0c3fd5ee13fb3922492d15362dc1e986181590891966dca1c5aa592a024&=&format=webp&quality=lossless&width=648&height=648" 
+             alt="Logo" class="w-40 h-40 rounded-full border-3 border-primary shadow-[0_0_20px_rgba(145,70,255,0.3)] mb-6 object-cover bg-[#150d24]">
+        
+        <h1 class="text-3xl font-extrabold tracking-tight mb-2 text-center">Matheus Rabelo</h1>
+        <p class="text-primary text-sm font-bold uppercase tracking-widest mb-8 text-center">Streamer / Criador / RP FiveM</p>
+        
+        <nav class="w-full space-y-3 flex-1">
+            <a href="#home" class="flex items-center gap-3 p-4 bg-white/5 border border-transparent rounded-xl text-sm font-medium hover:bg-primary/10 hover:border-primary transition-all">
+                <i data-lucide="home" class="text-primary w-5 h-5"></i> Início
+            </a>
+            <a href="#about" class="flex items-center gap-3 p-4 bg-white/5 border border-transparent rounded-xl text-sm font-medium hover:bg-primary/10 hover:border-primary transition-all">
+                <i data-lucide="info" class="text-primary w-5 h-5"></i> Quem Sou Eu
+            </a>
+            <a href="#highlights" class="flex items-center gap-3 p-4 bg-white/5 border border-transparent rounded-xl text-sm font-medium hover:bg-primary/10 hover:border-primary transition-all">
+                <i data-lucide="video" class="text-primary w-5 h-5"></i> Destaques
+            </a>
+            <a href="#support" class="flex items-center gap-3 p-4 bg-white/5 border border-transparent rounded-xl text-sm font-medium hover:bg-primary/10 hover:border-primary transition-all">
+                <i data-lucide="heart" class="text-primary w-5 h-5"></i> Apoiar
+            </a>
+            <a href="#hiring" class="flex items-center gap-3 p-4 bg-white/5 border border-transparent rounded-xl text-sm font-medium hover:bg-primary/10 hover:border-primary transition-all">
+                <i data-lucide="mail" class="text-primary w-5 h-5"></i> Contato
+            </a>
+        </nav>
+
+        <div class="w-full pt-6 border-t border-white/5">
+            <button id="staff-btn" onclick="openStaff()" class="w-full flex items-center justify-center gap-2 p-4 rounded-xl text-xs font-bold uppercase tracking-widest bg-white/5 text-white/40 border border-transparent hover:bg-white/10 hover:text-white transition-all">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> <span id="staff-btn-text">Login Staff</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="lg:ml-[320px] flex flex-col min-h-screen">
+        <!-- Header -->
+        <header class="h-20 border-b border-primary/10 flex items-center justify-between px-10 sticky top-0 bg-background/80 backdrop-blur-md z-30">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-red-500/10 px-3 py-1.5 rounded-full border border-red-500/20">
+                    <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-red-500">Offline</span>
+                </div>
+                <div class="h-4 w-[1px] bg-white/10"></div>
+                <p class="text-xs font-bold text-white/40 uppercase tracking-widest">Última live: Ontem às 20:00</p>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4 text-primary"></i>
+                    <span class="text-xs font-bold">12.4k Seguidores</span>
+                </div>
+                <a href="https://twitch.tv/matheusrabelof" target="_blank" class="bg-primary hover:bg-primary/80 text-white px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(145,70,255,0.3)]">
+                    Assistir Agora
+                </a>
+            </div>
+        </header>
+
+        <main class="p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
+            <!-- Left Column -->
+            <div class="space-y-6">
+                <!-- About Me -->
+                <section id="about" class="bg-white/5 border border-primary/20 rounded-[32px] p-8 lg:p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] -mr-32 -mt-32"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-4xl lg:text-5xl font-black mb-6 tracking-tighter uppercase italic leading-none">
+                            Dominando o <span class="text-primary neon-purple">RP</span> e criando <br> momentos épicos.
+                        </h2>
+                        <p class="text-lg text-white/60 leading-relaxed max-w-2xl mb-8">
+                            E aí, eu sou o <span class="text-white font-bold">Matheus Rabelo</span>. Streamer focado em entretenimento de alta qualidade, 
+                            especialista em Roleplay no FiveM e apaixonado por games. Minha missão é transformar cada live em uma experiência única para a comunidade.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="bg-white/5 px-6 py-4 rounded-2xl border border-white/10">
+                                <p class="text-2xl font-black text-primary">500+</p>
+                                <p class="text-[10px] uppercase font-bold tracking-widest opacity-40">Horas de RP</p>
+                            </div>
+                            <div class="bg-white/5 px-6 py-4 rounded-2xl border border-white/10">
+                                <p class="text-2xl font-black text-primary">Daily</p>
+                                <p class="text-[10px] uppercase font-bold tracking-widest opacity-40">Lives</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Socials -->
+                <section class="bg-white/5 border border-primary/20 rounded-[24px] p-6 backdrop-blur-sm">
+                    <h2 class="text-lg font-bold mb-4 uppercase tracking-tight">Minhas Redes</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="socials-grid">
+                        <!-- Twitch -->
+                        <a href="https://www.twitch.tv/matheusrabelof" target="_blank" class="bg-[#1a1a1a] border border-white/10 rounded-2xl p-4 text-center flex flex-col items-center gap-2 transition-all border-b-[#9146ff] border-b-4 relative overflow-hidden group hover:-translate-y-1">
+                            <img src="https://media.discordapp.net/attachments/1195254428043849848/1494223882574368858/Preto_e_Roxo_Ilustracao_E-Sports_Gaming_Logotipo_1.png?ex=69e1d3ee&is=69e0826e&hm=a412c0c3fd5ee13fb3922492d15362dc1e986181590891966dca1c5aa592a024&=&format=webp&quality=lossless&width=648&height=648" 
+                                 class="absolute -top-2 -right-2 w-8 h-8 opacity-10 group-hover:opacity-30 transition-opacity grayscale">
+                            <span class="font-bold text-sm">Twitch</span>
+                            <span class="text-[11px] opacity-60 font-mono">@matheusrabelof</span>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@maatheusrabelo" target="_blank" class="bg-[#1a1a1a] border border-white/10 rounded-2xl p-4 text-center flex flex-col items-center gap-2 transition-all border-b-[#ff0050] border-b-4 relative overflow-hidden group hover:-translate-y-1">
+                            <img src="https://media.discordapp.net/attachments/1195254428043849848/1494223882574368858/Preto_e_Roxo_Ilustracao_E-Sports_Gaming_Logotipo_1.png?ex=69e1d3ee&is=69e0826e&hm=a412c0c3fd5ee13fb3922492d15362dc1e986181590891966dca1c5aa592a024&=&format=webp&quality=lossless&width=648&height=648" 
+                                 class="absolute -top-2 -right-2 w-8 h-8 opacity-10 group-hover:opacity-30 transition-opacity grayscale">
+                            <span class="font-bold text-sm">TikTok</span>
+                            <span class="text-[11px] opacity-60 font-mono">@maatheusrabelo</span>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/maatheusrabelo/" target="_blank" class="bg-[#1a1a1a] border border-white/10 rounded-2xl p-4 text-center flex flex-col items-center gap-2 transition-all border-b-[#f09433] border-b-4 relative overflow-hidden group hover:-translate-y-1">
+                            <img src="https://media.discordapp.net/attachments/1195254428043849848/1494223882574368858/Preto_e_Roxo_Ilustracao_E-Sports_Gaming_Logotipo_1.png?ex=69e1d3ee&is=69e0826e&hm=a412c0c3fd5ee13fb3922492d15362dc1e986181590891966dca1c5aa592a024&=&format=webp&quality=lossless&width=648&height=648" 
+                                 class="absolute -top-2 -right-2 w-8 h-8 opacity-10 group-hover:opacity-30 transition-opacity grayscale">
+                            <span class="font-bold text-sm">Instagram</span>
+                            <span class="text-[11px] opacity-60 font-mono">@maatheusrabelo</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Highlights -->
+                <section id="highlights" class="bg-white/5 border border-primary/20 rounded-[24px] p-6 backdrop-blur-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold flex items-center gap-2 uppercase tracking-tight">
+                            <i data-lucide="play-circle" class="text-primary w-6 h-6"></i> Destaques
+                        </h2>
+                        <button id="add-highlight-btn" onclick="toggleAddHighlight()" class="hidden p-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <div id="add-highlight-form" class="hidden mb-6 p-4 bg-primary/5 border border-primary/20 rounded-xl space-y-3">
+                        <input id="h-title" placeholder="Título do Clipe" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-xs focus:border-primary outline-none text-white">
+                        <input id="h-url" placeholder="Link da Twitch (Ex: videos/123)" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-xs focus:border-primary outline-none text-white">
+                        <button onclick="addHighlight()" class="w-full py-2 bg-primary text-white rounded-lg text-xs font-bold uppercase tracking-widest">Adicionar</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-4" id="highlights-container">
+                        <!-- Highlights will be injected here -->
+                    </div>
+                    
+                    <button class="w-full mt-6 py-3 border border-primary/30 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-primary/10 transition-colors">
+                        Ver todos os clipes
+                    </button>
+                </section>
+
+                <!-- Support -->
+                <section id="support" class="bg-white/5 border border-primary/20 rounded-[24px] p-6">
+                    <h2 class="text-lg font-bold mb-4 uppercase tracking-tight flex items-center gap-2">
+                        <i data-lucide="heart" class="text-red-500 w-5 h-5"></i> Apoiar o Canal
+                    </h2>
+                    <div class="space-y-3">
+                        <button class="w-full p-4 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-between group hover:bg-primary transition-all">
+                            <span class="font-bold text-sm group-hover:text-white">Inscrição (Sub)</span>
+                            <i data-lucide="external-link" class="w-4 h-4 opacity-40 group-hover:opacity-100"></i>
+                        </button>
+                        <button class="w-full p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between group hover:bg-white/10 transition-all">
+                            <span class="font-bold text-sm">Doação via PIX</span>
+                            <i data-lucide="qr-code" class="w-4 h-4 opacity-40"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Hiring -->
+                <section id="hiring" class="bg-primary border border-primary rounded-[24px] p-6 text-white shadow-[0_10px_30px_rgba(145,70,255,0.3)]">
+                    <h2 class="text-lg font-black uppercase tracking-tighter mb-2">Contrate para Eventos</h2>
+                    <p class="text-xs opacity-80 mb-6 leading-relaxed">Disponível para parcerias, eventos de RP, presenças VIP e publicidade.</p>
+                    <button onclick="toggleChat()" class="w-full py-4 bg-white text-primary rounded-2xl font-black uppercase tracking-widest text-xs hover:scale-[1.02] transition-transform">
+                        Solicitar Orçamento
+                    </button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="fixed bottom-[30px] right-[30px] z-[100] flex flex-col items-end gap-3">
+        <div id="chat-window" class="hidden w-[320px] bg-[#1a1525] border border-primary/20 rounded-[20px] p-6 shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex flex-col max-h-[500px]">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-sm uppercase tracking-widest">Chat de Contato</h3>
+                <button onclick="openStaff()" class="flex items-center gap-1 text-[10px] font-bold uppercase text-white/20 hover:text-primary transition-colors">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i> Staff
+                </button>
+            </div>
+
+            <div id="chat-messages" class="flex-1 overflow-y-auto space-y-4 mb-4 pr-2 custom-scrollbar">
+                <!-- Messages will be injected here -->
+                <form id="proposal-form" onsubmit="submitProposal(event)" class="space-y-4">
+                    <input id="p-name" required placeholder="Seu Nome" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-xs focus:border-primary outline-none text-white">
+                    <textarea id="p-message" required placeholder="Sua Proposta" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-xs min-h-[100px] focus:border-primary outline-none text-white"></textarea>
+                    <button type="submit" class="w-full py-3 bg-primary text-white rounded-lg font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> Enviar Proposta
+                    </button>
+                </form>
+            </div>
+
+            <div id="chat-footer" class="hidden">
+                <button onclick="resetChat()" class="text-[10px] uppercase font-bold text-white/20 hover:text-white transition-colors text-center w-full">
+                    Enviar outra mensagem
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="staff-dashboard-btn" onclick="openStaff()" class="hidden bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition-all">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </button>
+            <button onclick="toggleChat()" class="bg-primary text-white px-6 py-3 rounded-full font-bold shadow-[0_0_20px_rgba(145,70,255,0.3)] flex items-center gap-2.5 text-sm uppercase tracking-tight">
+                <i data-lucide="message-square" id="chat-icon" class="w-5 h-5"></i>
+                <span id="chat-btn-text">Contratar / Chamar para RP</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Staff Login -->
+    <div id="login-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md glass p-8 rounded-3xl border-primary/20 relative">
+            <button onclick="closeModals()" class="absolute top-6 right-6 text-white/60 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="lock" class="text-primary"></i>
+                </div>
+                <h2 class="text-2xl font-bold uppercase tracking-tighter">Acesso Staff</h2>
+                <p class="text-white/40 text-sm uppercase tracking-widest mt-1">Área Restrita</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center gap-2">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i> Usuário
+                    </label>
+                    <input id="login-user" required placeholder="Seu login" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm focus:border-primary outline-none text-white">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-widest text-white/40 flex items-center gap-2">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i> Senha
+                    </label>
+                    <input id="login-pass" type="password" required placeholder="Sua senha" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm focus:border-primary outline-none text-white">
+                </div>
+                <p id="login-error" class="hidden text-red-500 text-xs font-bold uppercase text-center">Credenciais Inválidas</p>
+                <button type="submit" class="w-full py-4 bg-primary text-white rounded-xl font-bold uppercase tracking-widest hover:bg-primary/80 transition-colors flex items-center justify-center gap-2 mt-4">
+                    <i data-lucide="log-in" class="w-4.5 h-4.5"></i> Entrar no Painel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Staff Dashboard -->
+    <div id="dashboard-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/90 backdrop-blur-md">
+        <div class="w-full max-w-4xl h-[80vh] glass rounded-3xl border-primary/20 flex flex-col overflow-hidden">
+            <div class="p-8 border-b border-white/10 flex items-center justify-between bg-primary/10">
+                <div>
+                    <h2 class="text-2xl font-black tracking-tighter uppercase">Painel de Propostas</h2>
+                    <p class="text-xs text-white/40 uppercase tracking-widest mt-1">Gerencie convites e contatos</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="handleLogout()" class="px-4 py-2 bg-red-500/20 text-red-500 rounded-lg text-xs font-bold uppercase hover:bg-red-500 hover:text-white transition-all">Sair</button>
+                    <button onclick="closeModals()" class="text-white/60 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+                </div>
+            </div>
+            <div id="proposals-list" class="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar">
+                <!-- Proposals will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="hidden fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="w-full max-w-5xl aspect-video bg-black rounded-3xl overflow-hidden relative shadow-2xl border border-white/10">
+            <button onclick="closeVideo()" class="absolute top-4 right-4 p-2 bg-black/50 text-white rounded-full hover:bg-primary transition-colors z-20">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <iframe id="video-iframe" src="" class="w-full h-full" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let isStaff = localStorage.getItem("rabelo_staff_session") === "true";
+        let proposals = JSON.parse(localStorage.getItem("rabelo_proposals") || "[]");
+        let highlights = JSON.parse(localStorage.getItem("rabelo_highlights") || "[]");
+        let currentUserName = "";
+
+        const DEFAULT_HIGHLIGHTS = [
+            { id: "1", title: "Melhor Fuga do RP", url: "https://player.twitch.tv/?video=1&parent=localhost&autoplay=false", thumbnail: "https://picsum.photos/seed/gtarp1/400/225", duration: "0:45" },
+            { id: "2", title: "Resenha na Favela", url: "https://player.twitch.tv/?video=2&parent=localhost&autoplay=false", thumbnail: "https://picsum.photos/seed/gtarp2/400/225", duration: "1:20" }
+        ];
+
+        if (highlights.length === 0) highlights = DEFAULT_HIGHLIGHTS;
+
+        // Initialization
+        function init() {
+            lucide.createIcons();
+            renderHighlights();
+            renderProposals();
+            updateStaffUI();
+        }
+
+        // UI Updates
+        function updateStaffUI() {
+            const staffBtnText = document.getElementById("staff-btn-text");
+            const staffBtn = document.getElementById("staff-btn");
+            const addHighlightBtn = document.getElementById("add-highlight-btn");
+            const staffDashboardBtn = document.getElementById("staff-dashboard-btn");
+
+            if (isStaff) {
+                staffBtnText.innerText = "Painel Staff";
+                staffBtn.classList.add("bg-green-500/20", "text-green-500", "border-green-500/30");
+                addHighlightBtn.classList.remove("hidden");
+                staffDashboardBtn.classList.remove("hidden");
+            } else {
+                staffBtnText.innerText = "Login Staff";
+                staffBtn.classList.remove("bg-green-500/20", "text-green-500", "border-green-500/30");
+                addHighlightBtn.classList.add("hidden");
+                staffDashboardBtn.classList.add("hidden");
+            }
+            renderHighlights();
+        }
+
+        // Staff Auth
+        function openStaff() {
+            if (isStaff) {
+                document.getElementById("dashboard-modal").classList.remove("hidden");
+            } else {
+                document.getElementById("login-modal").classList.remove("hidden");
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("login-user").value;
+            const pass = document.getElementById("login-pass").value;
+
+            if (user === "rabelo" && pass === "86500950") {
+                isStaff = true;
+                localStorage.setItem("rabelo_staff_session", "true");
+                closeModals();
+                updateStaffUI();
+            } else {
+                document.getElementById("login-error").classList.remove("hidden");
+            }
+        }
+
+        function handleLogout() {
+            isStaff = false;
+            localStorage.removeItem("rabelo_staff_session");
+            closeModals();
+            updateStaffUI();
+        }
+
+        function closeModals() {
+            document.querySelectorAll("#login-modal, #dashboard-modal, #video-modal").forEach(m => m.classList.add("hidden"));
+            document.getElementById("video-iframe").src = "";
+        }
+
+        // Highlights Logic
+        function toggleAddHighlight() {
+            document.getElementById("add-highlight-form").classList.toggle("hidden");
+        }
+
+        function addHighlight() {
+            const title = document.getElementById("h-title").value;
+            const url = document.getElementById("h-url").value;
+            if (!title || !url) return;
+
+            let videoId = url.split("/").pop().split("?")[0];
+            const newH = {
+                id: Date.now().toString(),
+                title,
+                url: `https://player.twitch.tv/?video=${videoId}&parent=${window.location.hostname}&parent=aistudio.google.com&parent=localhost&autoplay=false`,
+                thumbnail: `https://static-cdn.jtvnw.net/cf_vods/d2n9z9210tdasv/${videoId}/thumb/thumb0-400x225.jpg`,
+                duration: "Vídeo"
+            };
+
+            highlights.unshift(newH);
+            localStorage.setItem("rabelo_highlights", JSON.stringify(highlights));
+            renderHighlights();
+            toggleAddHighlight();
+        }
+
+        function deleteHighlight(id) {
+            highlights = highlights.filter(h => h.id !== id);
+            localStorage.setItem("rabelo_highlights", JSON.stringify(highlights));
+            renderHighlights();
+        }
+
+        function renderHighlights() {
+            const container = document.getElementById("highlights-container");
+            container.innerHTML = highlights.map(h => `
+                <div class="group relative aspect-video rounded-xl overflow-hidden border border-white/10 cursor-pointer" onclick="playVideo('${h.url}')">
+                    <img src="${h.thumbnail}" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity" onerror="this.src='https://picsum.photos/seed/${h.id}/400/225'">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                            <i data-lucide="play" class="text-white fill-white w-5 h-5 ml-1"></i>
+                        </div>
+                    </div>
+                    ${isStaff ? `<button onclick="event.stopPropagation(); deleteHighlight('${h.id}')" class="absolute top-2 right-2 p-2 bg-red-500 rounded-lg text-white z-10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
+                        <p class="text-xs font-bold text-white uppercase truncate">${h.title}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-white/60 font-mono">${h.duration}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function playVideo(url) {
+            document.getElementById("video-iframe").src = url;
+            document.getElementById("video-modal").classList.remove("hidden");
+        }
+
+        function closeVideo() {
+            closeModals();
+        }
+
+        // Proposals & Chat Logic
+        function toggleChat() {
+            document.getElementById("chat-window").classList.toggle("hidden");
+        }
+
+        function submitProposal(e) {
+            e.preventDefault();
+            const name = document.getElementById("p-name").value;
+            const message = document.getElementById("p-message").value;
+            currentUserName = name;
+
+            const newP = {
+                id: Date.now().toString(),
+                name,
+                message,
+                date: new Date().toLocaleString(),
+                responded: false,
+                replies: []
+            };
+
+            proposals.unshift(newP);
+            localStorage.setItem("rabelo_proposals", JSON.stringify(proposals));
+            renderUserChat();
+            renderProposals();
+        }
+
+        function renderUserChat() {
+            const form = document.getElementById("proposal-form");
+            const messages = document.getElementById("chat-messages");
+            const footer = document.getElementById("chat-footer");
+            
+            const userP = proposals.find(p => p.name === currentUserName);
+            if (!userP) return;
+
+            form.classList.add("hidden");
+            footer.classList.remove("hidden");
+
+            let html = `
+                <div class="bg-primary/10 p-3 rounded-2xl rounded-tr-none self-end ml-8 border border-primary/20 mb-4">
+                    <p class="text-xs text-white/90">${userP.message}</p>
+                    <span class="text-[9px] opacity-40 mt-1 block uppercase">Você • ${userP.date}</span>
+                </div>
+            `;
+
+            if (userP.replies && userP.replies.length > 0) {
+                userP.replies.forEach(r => {
+                    html += `
+                        <div class="bg-white/5 p-3 rounded-2xl rounded-tl-none mr-8 border border-white/10 mb-4">
+                            <p class="text-xs text-primary font-bold mb-1 uppercase tracking-tighter text-[10px]">Equipe Rabelo</p>
+                            <p class="text-xs text-white/80">${r.text}</p>
+                            <span class="text-[9px] opacity-40 mt-1 block uppercase">${r.date}</span>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<div class="text-center py-4 opacity-40 italic text-[10px]">Aguardando resposta da equipe...</div>`;
+            }
+
+            messages.innerHTML = html;
+        }
+
+        function resetChat() {
+            document.getElementById("proposal-form").classList.remove("hidden");
+            document.getElementById("chat-footer").classList.add("hidden");
+            document.getElementById("chat-messages").innerHTML = "";
+            document.getElementById("p-message").value = "";
+        }
+
+        function renderProposals() {
+            const container = document.getElementById("proposals-list");
+            if (proposals.length === 0) {
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-white/20"><i data-lucide="message-square" class="w-12 h-12 mb-4"></i><p class="uppercase font-bold tracking-widest">Nenhuma proposta</p></div>`;
+                return;
+            }
+
+            container.innerHTML = proposals.map(p => `
+                <div class="p-6 rounded-2xl border ${p.responded ? 'bg-white/5 border-white/5' : 'bg-primary/5 border-primary/20'}">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">${p.name}</h3>
+                            <div class="flex items-center gap-2 text-[10px] text-white/40 uppercase font-bold mt-1"><i data-lucide="clock" class="w-3 h-3"></i> ${p.date}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="sendGreeting('${p.id}')" class="flex items-center gap-2 px-3 py-2 bg-primary/20 text-primary rounded-lg text-[10px] font-bold uppercase hover:bg-primary hover:text-white transition-all"><i data-lucide="handshake" class="w-3.5 h-3.5"></i> Saudações</button>
+                            <button onclick="deleteProposal('${p.id}')" class="p-2 bg-red-500/20 text-red-500 rounded-lg hover:bg-red-500 hover:text-white transition-all"><i data-lucide="trash-2" class="w-4.5 h-4.5"></i></button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-sm text-white/80 leading-relaxed bg-black/20 p-4 rounded-xl border border-white/5">${p.message}</p>
+                        <div class="space-y-2 pl-4 border-l-2 border-primary/30">
+                            ${(p.replies || []).map(r => `<div class="bg-primary/5 p-3 rounded-lg border border-primary/10"><p class="text-xs text-white/70">${r.text}</p><span class="text-[9px] text-white/40 uppercase mt-1 block">${r.date}</span></div>`).join('')}
+                        </div>
+                        <div class="flex gap-2">
+                            <input id="reply-${p.id}" placeholder="Resposta..." class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-xs focus:border-primary outline-none text-white">
+                            <button onclick="addReply('${p.id}')" class="p-2 bg-primary text-white rounded-lg hover:opacity-90"><i data-lucide="send" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addReply(id, text) {
+            const input = document.getElementById(`reply-${id}`);
+            const replyText = text || input.value;
+            if (!replyText) return;
+
+            proposals = proposals.map(p => {
+                if (p.id === id) {
+                    return {
+                        ...p,
+                        responded: true,
+                        replies: [...(p.replies || []), { text: replyText, date: new Date().toLocaleString(), isStaff: true }]
+                    };
+                }
+                return p;
+            });
+
+            localStorage.setItem("rabelo_proposals", JSON.stringify(proposals));
+            if (input) input.value = "";
+            renderProposals();
+            if (currentUserName) renderUserChat();
+        }
+
+        function sendGreeting(id) {
+            addReply(id, "Olá! @ Somos a equipe de gerenciamento e assessoria do Matheus Rabelo. Iremos analisar a sua proposta com atenção.");
+        }
+
+        function deleteProposal(id) {
+            proposals = proposals.filter(p => p.id !== id);
+            localStorage.setItem("rabelo_proposals", JSON.stringify(proposals));
+            renderProposals();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
